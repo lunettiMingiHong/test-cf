@@ -457,6 +457,9 @@ function rich(v){
                .replace(TEL_RE,(t,_,i,str)=>/href="[^"]*$/.test(str.slice(0,i))?t:`<a href="tel:${t.replace(/-/g,'')}">${t}</a>`);
 }
 const bookLink=id=>((INFO[floor+'-'+id]||{})[KEY_BOOK]||'').match(URL_RE)?.[0]||'';
+const LAB_SITES={'3-319':'https://gses.snu.ac.kr/research/laboratory/24','4-421':'https://usdl.snu.ac.kr/','4-420':'https://glpn.snu.ac.kr/'};
+const labSite=id=>LAB_SITES[floor+'-'+id]||'';
+function openLabSite(id){const url=labSite(id); if(url) window.open(url,'_blank','noopener,noreferrer');}
 // 커서 없이 항상 보이는 글자 표시 (예: 출입구). vertical:true면 세로로 쌓음
 function txtLabel(s,x,y,fs){
   if(!s.vertical) return `<text class="lb" x="${x}" y="${y}" style="font-size:${fs}px">${esc(s.text)}</text>`;
@@ -521,7 +524,8 @@ function show(id){
   const rows=[['층',floor+'F'], ...(isNum(id)?[['호실',id+'호']]:[]), ...Object.entries(r).filter(([k,v])=>!skip.has(k)&&v&&!k.startsWith('#')).map(([k,v])=>k===KEY_CAT&&catOf(id)?[k,CAT_TEXT[catOf(id)]]:[k,v])];
   info.querySelector('dl').innerHTML = rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${rich(v)}</dd>`).join('');
   const book=r[KEY_BOOK]||'', link=(book.match(URL_RE)||[])[0];
-  document.getElementById('bookslot').innerHTML = link ? `<a class="book" href="${esc(link)}" target="_blank" rel="noopener">예약하기</a>` : '';
+  const lab=labSite(id);
+  document.getElementById('bookslot').innerHTML = link ? `<a class="book" href="${esc(link)}" target="_blank" rel="noopener">예약하기</a>` : (lab?'<p class="again">평면도 또는 호실 목록을 두 번 클릭하면 연구실 홈페이지가 열립니다.</p>':'');
 }
 function route(){
   const m=/^#f([1-9])$/.exec(location.hash); const f=m?+m[1]:5;
@@ -535,10 +539,11 @@ listToggle.addEventListener('click',()=>{
   list.hidden=expanded;
 });
 list.addEventListener('click',e=>{const b=e.target.closest('button'); if(b){pinned=b.dataset.id; show(pinned);}});
+list.addEventListener('dblclick',e=>{const b=e.target.closest('button'); if(b) openLabSite(b.dataset.id);});
 svg.addEventListener('pointermove',e=>{
   const g=e.target.closest('.g'); if(!g){tip.classList.remove('show');return}
   const id=g.dataset.id, r=rec(id);
-  tip.innerHTML=`<b>${esc(title(id))}</b>${esc(r[KEY_EN]||'')}${catOf(id)?'<i>'+CAT_TEXT[catOf(id)]+'</i>':''}${r[KEY_HOW]?'<span class="how">'+esc(r[KEY_HOW])+'</span>':''}${bookLink(id)?'<i>클릭하면 예약 페이지로 이동해요</i>':(r[KEY_BOOK]?'<i>예약: '+esc(r[KEY_BOOK])+'</i>':'')}`;
+  tip.innerHTML=`<b>${esc(title(id))}</b>${esc(r[KEY_EN]||'')}${catOf(id)?'<i>'+CAT_TEXT[catOf(id)]+'</i>':''}${labSite(id)?'<i>두 번 클릭하면 연구실 홈페이지가 열립니다</i>':''}${r[KEY_HOW]?'<span class="how">'+esc(r[KEY_HOW])+'</span>':''}${bookLink(id)?'<i>클릭하면 예약 페이지로 이동해요</i>':(r[KEY_BOOK]?'<i>예약: '+esc(r[KEY_BOOK])+'</i>':'')}`;
   const b=plan.getBoundingClientRect(); let x=e.clientX-b.left+14, y=e.clientY-b.top+14;
   if(x+270>b.width) x=e.clientX-b.left-270;
   tip.style.left=x+'px'; tip.style.top=y+'px'; tip.classList.add('show');
@@ -548,6 +553,9 @@ svg.addEventListener('pointerleave',()=>{tip.classList.remove('show'); if(pinned
 // 마우스: 링크가 있으면 바로 이동 / 터치·펜: 첫 번째 탭은 정보, 같은 실을 한 번 더 탭하면 이동
 let lastPtr='mouse';
 svg.addEventListener('pointerdown',e=>{lastPtr=e.pointerType||'mouse'});
+svg.addEventListener('dblclick',e=>{
+  const g=e.target.closest('.g'); if(g) openLabSite(g.dataset.id);
+});
 svg.addEventListener('click',e=>{
   const g=e.target.closest('.g'); if(!g) return;
   const id=g.dataset.id, a=e.target.closest('a');
