@@ -96,7 +96,6 @@ button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
     <button id="listToggle" type="button" aria-expanded="false" aria-controls="list">호실 목록 펼치기</button>
     <div class="list" id="list" hidden></div>
     <p class="note" id="src">실 정보는 rooms.csv 파일에서 불러옵니다.</p>
-    <button id="copy" type="button">평면도 SVG 복사</button>
   </aside>
 </main>
 
@@ -559,16 +558,6 @@ svg.addEventListener('click',e=>{
 });
 svg.addEventListener('focusin',e=>{const g=e.target.closest('.g')||e.target.querySelector?.('.g'); if(g) show(g.dataset.id)});
 window.addEventListener('hashchange',route);
-
-document.getElementById('copy').addEventListener('click',async e=>{
-  const F=FLOORS[floor]; const btn=e.currentTarget;
-  if(!F){btn.textContent='이 층은 아직 도면이 없어요';setTimeout(()=>btn.textContent='평면도 SVG 복사',2000);return}
-  const s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${F.viewBox}">`+
-    F.spaces.map(r=>`<polygon id="room-${r.id}" points="${r.pts.map(p=>p.join(',')).join(' ')}" fill="#fff" stroke="#1d5c3a" stroke-width="1.5"/>`).join('')+
-    `<polyline points="${F.walls}" fill="none" stroke="#1d5c3a" stroke-width="3"/></svg>`;
-  try{await navigator.clipboard.writeText(s); btn.textContent='복사했습니다'}catch{btn.textContent='복사 실패 — 브라우저에서 허용 필요'}
-  setTimeout(()=>btn.textContent='평면도 SVG 복사',2000);
-});
 
 loadInfo(document.getElementById('fallback').textContent.trim(),'실 정보: 페이지에 내장된 예비 데이터');
 route();
