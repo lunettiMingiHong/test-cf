@@ -48,7 +48,7 @@ svg{width:100%;height:auto;display:block;max-height:80vh}
 .tip.show{opacity:1}
 .todo{border:2px dashed var(--line);border-radius:12px;min-height:420px;display:grid;place-items:center;text-align:center;padding:24px;color:var(--muted)}
 .todo strong{display:block;font-size:28px;color:var(--ink);margin-bottom:6px}
-aside{background:var(--panel);border-radius:12px;padding:20px 22px;position:sticky;top:16px}
+aside{background:var(--panel);border-radius:12px;padding:20px 22px;position:sticky;top:16px;height:min(72vh,760px);min-height:420px;overflow-y:auto;scrollbar-gutter:stable}
 aside h2{margin:0;font-size:32px;line-height:1.1;text-wrap:balance}
 aside h2.empty{color:var(--muted)}
 aside .use{color:var(--muted);margin:2px 0 14px}
@@ -66,7 +66,7 @@ button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
 .list{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
 .list button{margin:0;min-height:36px;padding:0 10px;font-size:14px;border-width:1px}
 .list button.on{background:var(--hi);color:var(--hiInk);border-color:var(--hi)}
-@media(max-width:760px){main{grid-template-columns:1fr}aside{position:static}}
+@media(max-width:760px){main{grid-template-columns:1fr}aside{position:static;height:auto;min-height:0;max-height:none;overflow:visible}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -92,7 +92,8 @@ button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
     <p class="use">평면도에서 실을 가리키면 여기에 정보가 표시됩니다.</p>
     <dl></dl>
     <div id="bookslot"></div>
-    <div class="list" id="list"></div>
+    <button id="listToggle" type="button" aria-expanded="false" aria-controls="list">호실 목록 펼치기</button>
+    <div class="list" id="list" hidden></div>
     <p class="note" id="src">실 정보는 rooms.csv 파일에서 불러옵니다.</p>
     <button id="copy" type="button">평면도 SVG 복사</button>
   </aside>
@@ -446,6 +447,7 @@ function loadInfo(text, label){
 // ── 화면 ─────────────────────────────────────────────────
 const svg=document.getElementById('svg'), tip=document.getElementById('tip'), plan=document.getElementById('plan');
 const info=document.getElementById('info'), list=document.getElementById('list'), tabs=document.getElementById('tabs');
+const listToggle=document.getElementById('listToggle');
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const cen=p=>[p.reduce((a,q)=>a+q[0],0)/p.length, p.reduce((a,q)=>a+q[1],0)/p.length];
 const KEY_BOOK='예약처', KEY_HOW='이용방법';
@@ -526,6 +528,12 @@ function route(){
   floor = FLOOR_IDS.includes(f)?f:5; render();
 }
 
+listToggle.addEventListener('click',()=>{
+  const expanded=listToggle.getAttribute('aria-expanded')==='true';
+  listToggle.setAttribute('aria-expanded',String(!expanded));
+  listToggle.textContent=expanded?'호실 목록 펼치기':'호실 목록 접기';
+  list.hidden=expanded;
+});
 list.addEventListener('click',e=>{const b=e.target.closest('button'); if(b){pinned=b.dataset.id; show(pinned);}});
 svg.addEventListener('pointermove',e=>{
   const g=e.target.closest('.g'); if(!g){tip.classList.remove('show');return}
