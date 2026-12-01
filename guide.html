@@ -458,7 +458,7 @@ function rich(v){
                .replace(TEL_RE,(t,_,i,str)=>/href="[^"]*$/.test(str.slice(0,i))?t:`<a href="tel:${t.replace(/-/g,'')}">${t}</a>`);
 }
 const bookLink=id=>((INFO[floor+'-'+id]||{})[KEY_BOOK]||'').match(URL_RE)?.[0]||'';
-const LAB_SITES={'2-216':'https://sites.google.com/view/snu-urban/?pli=1&authuser=0','3-319':'https://parkik.snu.ac.kr/','4-421':'https://usdl.snu.ac.kr/','4-420':'https://glpn.snu.ac.kr/'};
+const LAB_SITES={'2-213':'https://sites.google.com/snu.ac.kr/isd/home','2-216':'https://sites.google.com/view/snu-urban/?pli=1&authuser=0','3-319':'https://parkik.snu.ac.kr/','4-421':'https://usdl.snu.ac.kr/','4-420':'https://glpn.snu.ac.kr/'};
 const labSite=id=>LAB_SITES[floor+'-'+id]||'';
 function openLabSite(id){const url=labSite(id); if(url) window.open(url,'_blank','noopener,noreferrer');}
 // 커서 없이 항상 보이는 글자 표시 (예: 출입구). vertical:true면 세로로 쌓음
