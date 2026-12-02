@@ -144,7 +144,7 @@ button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
 2,222,김태형 교수실,Prof. Tae-Hyoung Gim,전용,교수연구실,김태형 교수,,,,
 2,223,오능환 교수실,Prof. Neung-Hwan Oh,전용,교수연구실,오능환 교수,,,,
 2,224,윤순진 교수실,Prof. Yun Sun Jin,전용,교수연구실,윤순진 교수,,,,
-2,225,환경에너지연구실,Environmental Energy Lab,전용,,,,,,
+2,225,환경에너지연구실,Environmental Energy Lab,전용,,윤순진 교수(환경대학원장),,,,
 2,226,교통계획연구실,Transportation Planning Lab,전용,대학원연구실,장수은 교수 (Prof. Justin S. CHANG),,,,
 2,227,대학원연구실,Laboratory,전용,,,,,,
 2,wc,화장실,Restroom,,남·여 화장실,,,,,북측
@@ -458,7 +458,7 @@ function rich(v){
                .replace(TEL_RE,(t,_,i,str)=>/href="[^"]*$/.test(str.slice(0,i))?t:`<a href="tel:${t.replace(/-/g,'')}">${t}</a>`);
 }
 const bookLink=id=>((INFO[floor+'-'+id]||{})[KEY_BOOK]||'').match(URL_RE)?.[0]||'';
-const LAB_SITES={'2-212':'https://gses.snu.ac.kr/en/research/laboratory/9','2-213':'https://sites.google.com/snu.ac.kr/isd/home','2-226':'https://gses.snu.ac.kr/en/research/laboratory/9','3-319':'https://parkik.snu.ac.kr/','4-421':'https://usdl.snu.ac.kr/','4-420':'https://glpn.snu.ac.kr/'};
+const LAB_SITES={'2-212':'https://gses.snu.ac.kr/en/research/laboratory/9','2-225':'https://ecodemo.snu.ac.kr/','2-213':'https://sites.google.com/snu.ac.kr/isd/home','2-226':'https://gses.snu.ac.kr/en/research/laboratory/9','3-319':'https://parkik.snu.ac.kr/','4-421':'https://usdl.snu.ac.kr/','4-420':'https://glpn.snu.ac.kr/'};
 const labSite=id=>LAB_SITES[floor+'-'+id]||'';
 function openLabSite(id){const url=labSite(id); if(url) window.open(url,'_blank','noopener,noreferrer');}
 // 커서 없이 항상 보이는 글자 표시 (예: 출입구). vertical:true면 세로로 쌓음
