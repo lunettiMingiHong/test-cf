@@ -160,8 +160,8 @@ button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
 2,void,중정,Open Atrium,,,,,,,
 2,terrace,테라스,Terrace,개방,옥외 공간,,,,,
 2,terrace-n,북측 테라스,North Terrace,개방,옥외 공간,,,,,
-3,303,기후대기정보시스템 연구실,Climate and Atmospheric Information Systems Lab,전용,,,,,,
-3,304,기후대기정보시스템 연구실,Climate and Atmospheric Information Systems Lab,전용,,,,,,
+3,303,기후대기정보시스템 연구실,Climate and Atmospheric Information Systems Lab,전용,,우정헌 교수,,,,
+3,304,기후대기정보시스템 연구실,Climate and Atmospheric Information Systems Lab,전용,,우정헌 교수,,,,
 3,305,강의실,Lecture Room,예약,,,예약하샤에서 예약이 가능합니다.,예약하샤 https://ssims.snu.ac.kr/index.do,,
 3,306,글로컬홀,GLOCAL HALL,예약,강의실,,예약하샤에서 예약이 가능합니다.,예약하샤 https://ssims.snu.ac.kr/index.do,,
 3,307,대학원행정실,Administration Office,전용,,,,,,
@@ -458,7 +458,7 @@ function rich(v){
                .replace(TEL_RE,(t,_,i,str)=>/href="[^"]*$/.test(str.slice(0,i))?t:`<a href="tel:${t.replace(/-/g,'')}">${t}</a>`);
 }
 const bookLink=id=>((INFO[floor+'-'+id]||{})[KEY_BOOK]||'').match(URL_RE)?.[0]||'';
-const LAB_SITES={'2-204':'https://gses.snu.ac.kr/advanced-program/urban-environmental-studies/overview','2-212':'https://gses.snu.ac.kr/en/research/laboratory/9','2-225':'https://ecodemo.snu.ac.kr/','2-213':'https://sites.google.com/snu.ac.kr/isd/home','2-215':'https://sites.google.com/view/snu-urban/','2-216':'https://sites.google.com/view/snu-urban/','2-226':'https://gses.snu.ac.kr/en/research/laboratory/9','3-319':'https://parkik.snu.ac.kr/','4-421':'https://usdl.snu.ac.kr/','4-420':'https://glpn.snu.ac.kr/'};
+const LAB_SITES={'3-303':'http://cais.snu.ac.kr/#/','3-304':'http://cais.snu.ac.kr/#/','2-204':'https://gses.snu.ac.kr/advanced-program/urban-environmental-studies/overview','2-212':'https://gses.snu.ac.kr/en/research/laboratory/9','2-225':'https://ecodemo.snu.ac.kr/','2-213':'https://sites.google.com/snu.ac.kr/isd/home','2-215':'https://sites.google.com/view/snu-urban/','2-216':'https://sites.google.com/view/snu-urban/','2-226':'https://gses.snu.ac.kr/en/research/laboratory/9','3-319':'https://parkik.snu.ac.kr/','4-421':'https://usdl.snu.ac.kr/','4-420':'https://glpn.snu.ac.kr/'};
 const labSite=id=>LAB_SITES[floor+'-'+id]||'';
 function openLabSite(id){const url=labSite(id); if(url) window.open(url,'_blank','noopener,noreferrer');}
 // 커서 없이 항상 보이는 글자 표시 (예: 출입구). vertical:true면 세로로 쌓음
